@@ -6,6 +6,7 @@ import GoalsPage from "@/pages/GoalsPage";
 import JournalPage from "@/pages/JournalPage";
 import TodoPage from "@/pages/TodoPage";
 import FriendsPage from "@/pages/FriendsPage";
+import FirestoreStatus from "@/components/FirestoreStatus";
 import { Heart, Moon, Sun, LogOut } from "lucide-react";
 import { getInitials } from "@/lib/utils";
 
@@ -53,6 +54,9 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 dark:from-gray-950 dark:via-purple-950 dark:to-indigo-950 flex flex-col">
+
+      {/* Firestore connectivity banner */}
+      <FirestoreStatus />
 
       {/* Decorative blobs */}
       <div className="fixed top-0 left-0 w-72 h-72 bg-pink-200/30 dark:bg-pink-900/10 rounded-full blur-3xl -translate-x-1/3 -translate-y-1/3 pointer-events-none" />
