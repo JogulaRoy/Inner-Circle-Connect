@@ -1,0 +1,20 @@
+{
+  "name": "SoulSync",
+  "short_name": "SoulSync",
+  "description": "Your private space with loved ones",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a0010",
+  "theme_color": "#be185d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["social", "lifestyle"],
+  "screenshots": []
+}

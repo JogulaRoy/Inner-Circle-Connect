@@ -22,7 +22,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
 │   ├── api-server/         # Express API server
-│   └── soulsync/           # SoulSync React PWA (Firebase-backed)
+│   ├── soulsync/           # SoulSync React PWA (Firebase-backed, legacy)
+│   └── soulsync-new/       # SoulSync v2 — love theme, fixed chat/journal, PWA
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
