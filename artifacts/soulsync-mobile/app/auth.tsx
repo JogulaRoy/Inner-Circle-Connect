@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/contexts/AuthContext";
 import { useColors } from "@/hooks/useColors";
+import { firebaseConfigured } from "@/lib/firebase";
 
 type Mode = "login" | "signup";
 
@@ -79,6 +80,21 @@ export default function AuthScreen() {
             <Text style={s.logoTitle}>SoulSync</Text>
             <Text style={s.logoSub}>Your private space with loved ones</Text>
           </View>
+
+          {/* Firebase setup banner */}
+          {!firebaseConfigured && (
+            <View style={s.setupBanner}>
+              <Ionicons name="settings-outline" size={16} color="#F59E0B" />
+              <Text style={s.setupText}>
+                Add your Firebase credentials as environment secrets:{"\n"}
+                EXPO_PUBLIC_FIREBASE_API_KEY{"\n"}
+                EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN{"\n"}
+                EXPO_PUBLIC_FIREBASE_PROJECT_ID{"\n"}
+                EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET{"\n"}
+                EXPO_PUBLIC_FIREBASE_APP_ID
+              </Text>
+            </View>
+          )}
 
           {/* Card */}
           <View style={s.card}>
@@ -305,5 +321,23 @@ const styles = (colors: ReturnType<typeof useColors>) => StyleSheet.create({
     fontFamily: "Inter_400Regular",
     color: "rgba(255,255,255,0.25)",
     textAlign: "center",
+  },
+  setupBanner: {
+    width: "100%",
+    backgroundColor: "rgba(245,158,11,0.15)",
+    borderWidth: 1,
+    borderColor: "rgba(245,158,11,0.4)",
+    borderRadius: 16,
+    padding: 14,
+    flexDirection: "row",
+    gap: 10,
+    alignItems: "flex-start",
+  },
+  setupText: {
+    flex: 1,
+    fontSize: 11,
+    fontFamily: "Inter_400Regular",
+    color: "rgba(255,255,255,0.7)",
+    lineHeight: 17,
   },
 });
